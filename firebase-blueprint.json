@@ -1,0 +1,102 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "Public and private user profile information.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "The user's UID." },
+        "email": { "type": "string", "format": "email" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "phoneNumber": { "type": "string" },
+        "address": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "email", "createdAt", "updatedAt"]
+    },
+    "Baby": {
+      "title": "Baby Profile",
+      "description": "Details about the baby being tracked.",
+      "type": "object",
+      "properties": {
+        "parentId": { "type": "string", "description": "The UID of the parent who owns this record." },
+        "name": { "type": "string" },
+        "dob": { "type": "string", "format": "date-time", "description": "Date of birth." },
+        "gender": { "type": "string", "enum": ["boy", "girl", "other"] },
+        "birthWeight": { "type": "number" },
+        "motherName": { "type": "string" },
+        "fatherName": { "type": "string" },
+        "contactNumber": { "type": "string" },
+        "bloodGroup": { "type": "string" },
+        "hospitalName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["parentId", "name", "dob", "gender", "birthWeight", "motherName", "fatherName", "contactNumber", "createdAt", "updatedAt"]
+    },
+    "WeightLog": {
+      "title": "Weight Log",
+      "description": "A single weight measurement entry.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "weight": { "type": "number", "description": "Weight in kg." },
+        "date": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "weight", "date", "createdAt"]
+    },
+    "Milestone": {
+      "title": "Baby Milestone",
+      "description": "A developmental milestone.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique milestone ID (e.g., 'smile', 'crawl')." },
+        "name": { "type": "string" },
+        "category": { "type": "string" },
+        "completed": { "type": "boolean" },
+        "completedDate": { "type": "string", "format": "date-time" },
+        "ageRange": { "type": "string", "description": "Expected age range (e.g., '2-3 months')." }
+      },
+      "required": ["id", "name", "completed"]
+    },
+    "Vaccination": {
+      "title": "Vaccination Record",
+      "description": "A vaccination task.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "disease": { "type": "string" },
+        "dueDate": { "type": "string", "format": "date-time" },
+        "completed": { "type": "boolean" },
+        "completedDate": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "completed"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profile collection."
+    },
+    "/babies/{babyId}": {
+      "schema": "Baby",
+      "description": "Baby profiles."
+    },
+    "/babies/{babyId}/weightLogs/{logId}": {
+      "schema": "WeightLog",
+      "description": "Weight tracking logs for a specific baby."
+    },
+    "/babies/{babyId}/milestones/{milestoneId}": {
+      "schema": "Milestone",
+      "description": "Developmental milestones for a specific baby."
+    },
+    "/babies/{babyId}/vaccinations/{vaccinationId}": {
+      "schema": "Vaccination",
+      "description": "Vaccination schedule for a specific baby."
+    }
+  }
+}
